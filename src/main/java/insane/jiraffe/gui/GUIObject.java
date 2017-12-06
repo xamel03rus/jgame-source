@@ -1,0 +1,148 @@
+/*
+ * Made by Insane
+ * JiraffeEngine FreeSoftware
+ */
+package insane.jiraffe.gui;
+
+import insane.jiraffe.basic.interfaces.Simple;
+import insane.jiraffe.geometry.Space;
+import insane.jiraffe.geometry.Transform2D;
+import insane.jiraffe.graphic.Texture;
+import java.util.HashMap;
+import org.joml.Matrix4f;
+import org.joml.Rectanglef;
+import org.joml.Vector2f;
+import org.joml.Vector4f;
+
+/**
+ *
+ * @author Insane <insane-russia-03@gmail.com>
+ */
+public abstract class GUIObject extends Simple {
+    
+    /**
+     * Transform transform
+     */
+    public Transform2D transform = new Transform2D();
+    
+    /**
+     * int VAO
+     */
+    private int vao;
+    
+    /**
+     * int VBO
+     */
+    private int vertex;
+    
+    /**
+     * float[] positions of element
+     */
+    float[] positions = new float[]{-1,1, -1,-1, 1,1, 1,-1,};
+    
+    /**
+     * child GUI elements
+     */
+    HashMap<String, GUIObject> objects = new HashMap<>();
+    
+    /**
+     * parent GUI element
+     */
+    GUIObject parent = null;
+    
+    /**
+     * Texture of object
+     */
+    Texture texture;
+    
+    //getters
+    public int getVao()
+    {
+        return vao;
+    }
+    public int getVboPositions()
+    {
+        return vertex;
+    }
+    public float[] getPositions()
+    {
+        return positions;
+    }
+    public Texture getTexture()
+    {
+        return texture;
+    }
+    public GUIObject getParent()
+    {
+        return parent;
+    }
+    
+    //setters
+    public void setVao(int id)
+    {
+        vao = id;
+    }
+    public void setVboPositions(int id)
+    {
+        vertex = id;
+    }
+    public void setPositions(float[] pos)
+    {
+        positions = pos;
+    }
+    public void setTexture(Texture t)
+    {
+        texture = t;
+    }
+    public void setParent(GUIObject p)
+    {
+        parent = p;
+    }
+    
+    public HashMap<String,GUIObject> getChilds()
+    {
+        return objects;
+    }
+    public GUIObject getByName(String name)
+    {
+        return objects.get(name);
+    }
+    /**
+     * attach child element to panel
+     * @param object 
+     */
+    public void attach(GUIObject object)
+    {
+        object.setParent(this);
+        objects.put(object.getName(),object);
+    };
+    
+    /**
+     * detach child element
+     * @param name 
+     */
+    public void detach(String name)
+    {
+        objects.remove(name);
+    };
+    
+    /**
+     * check if point(x,y) placed in element
+     * @param x, x - position 
+     * @param y, y - position
+     * @return boolean
+     */
+    public boolean in(float x, float y)
+    {
+        Space.getInstance().setGUISpace(this);
+        Matrix4f space = new Matrix4f(Space.getInstance().getGUISpace());
+        
+        Vector4f min = space.transform(new Vector4f(-1,-1,0,1));
+        Vector4f max = space.transform(new Vector4f(1,1,0,1));
+        
+        return (x >= min.x && x <= max.x && y >= min.y && y <= max.y);
+    }
+    
+    abstract public void onClick();
+    
+}

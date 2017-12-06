@@ -1,0 +1,8 @@
+<#if licenseFirst??>
+${licenseFirst}
+</#if>
+${licensePrefix}Made by Insane
+${licensePrefix}JiraffeEngine FreeSoftware
+<#if licenseLast??>
+${licenseLast}
+</#if>
