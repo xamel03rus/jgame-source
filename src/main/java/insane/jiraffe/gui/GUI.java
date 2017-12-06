@@ -9,6 +9,7 @@ import insane.jiraffe.graphic.Render;
 import insane.jiraffe.graphic.ShaderController;
 import insane.jiraffe.helpers.Console;
 import java.util.HashMap;
+import java.util.Map;
 
 /**
  *
@@ -85,6 +86,11 @@ public enum GUI {
         object.getChilds().entrySet().forEach((entity) -> {
             renderObject(entity.getValue());
         });
+    }
+    
+    public void update()
+    {
+        
     }
     
     public void click(float x, float y)

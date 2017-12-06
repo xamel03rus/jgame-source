@@ -4,12 +4,9 @@
  */
 package insane.jiraffe.gui;
 
-import insane.jiraffe.graphic.TextureLoader;
-import insane.jiraffe.graphic.opengl.TextureGL;
+import insane.jiraffe.basic.Resource;
+import insane.jiraffe.graphic.Texture;
 import insane.jiraffe.helpers.Console;
-import java.io.IOException;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 
 /**
  *
@@ -21,18 +18,8 @@ public class GUIPanel extends GUIObject {
     public void onClick() {
         Console.log("click");
         
-        TextureLoader textureloader = null;
-        TextureGL texture = new TextureGL();
+        this.setTexture((Texture)Resource.getInstance().getTextureBank().getByName("gui_panel_click.png"));
         
-        try {
-            textureloader = TextureLoader.loadFromPNG("/textures/gui_panel_click.png");
-            texture.load(textureloader.getBuffer(), textureloader.getWidth(), textureloader.getHeight());
-            
-            this.setTexture(texture);
-            
-        } catch (IOException ex) {
-            Logger.getLogger(GUIPanel.class.getName()).log(Level.SEVERE, null, ex);
-        }
     }
     
 

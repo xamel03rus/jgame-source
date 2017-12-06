@@ -30,6 +30,8 @@ public abstract class Bank {
     
     public Simple getByName(String name)
     {
+        load(name);
+        
         return elements.get(name);
     }
     

@@ -54,6 +54,7 @@ public class GameEngine implements Variable {
             //sceneManager.renderNormals();
             
             GUI.getInstance().render();
+            GUI.getInstance().update();
             
             graphic.update();
             
@@ -71,6 +72,9 @@ public class GameEngine implements Variable {
             ShaderController.getInstance().createMain(graphic.createShader());
             //ShaderController.getInstance().createNormal(graphic.createShader());
             ShaderController.getInstance().createGUI(graphic.createShader());
+            
+            Resource.getInstance().setGraphic(graphic);
+            
         } catch(Exception ex) {
             System.out.println("Cant initialize shaders");
         }

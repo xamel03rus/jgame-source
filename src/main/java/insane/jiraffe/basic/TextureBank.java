@@ -39,12 +39,17 @@ public class TextureBank extends Bank {
             Texture texture = gl.createTexture();
             texture.load(buffer, decoder.getWidth(), decoder.getHeight());
             
-            elements.put(name, gl.createTexture());
+            elements.put(name, texture);
             
         } catch (IOException ex) {
             Logger.getLogger(TextureBank.class.getName()).log(Level.SEVERE, null, ex);
         }
         
+    }
+    
+    public void setGraphicLibrary(GraphicLibrary g)
+    {
+        gl = g;
     }
     
 }

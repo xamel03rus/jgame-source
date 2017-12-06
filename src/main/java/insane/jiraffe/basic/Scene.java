@@ -73,6 +73,10 @@ public class Scene extends Modular {
     public void update() {
         firstUpdate();
         
+        objects.forEach((object) -> {
+            object.update();
+        });
+        
         currentCamera.update();
     }
 

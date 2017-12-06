@@ -13,7 +13,7 @@ import java.util.ArrayList;
  * @author Insane <insane-russia-03@gmail.com>
  */
 public abstract class Modular extends Simple implements Variable {
-
+    
     ArrayList<Component> components = new ArrayList<>();
     
     public void addComponent(Component component)

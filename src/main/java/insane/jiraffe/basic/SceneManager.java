@@ -8,6 +8,7 @@ import insane.jiraffe.geometry.Space;
 import insane.jiraffe.graphic.Render;
 import insane.jiraffe.graphic.ShaderController;
 import insane.jiraffe.graphic.Window;
+import insane.jiraffe.helpers.Console;
 import java.util.ArrayList;
 
 /**
@@ -66,10 +67,10 @@ public class SceneManager {
     
     public void init()
     {
+        render.initVao(currentScene.getTerrain());
+        
         for(GameObject object : currentScene.getObjects())
             render.initVao(object);
-        
-        render.initVao(currentScene.getTerrain());
     }
     
     public void render()
@@ -85,6 +86,13 @@ public class SceneManager {
         ShaderController.getInstance().getByName("Main").setUniform("lightColor", currentScene.light.getColor());
         
         ShaderController.getInstance().getByName("Main").setUniform("sampler", 0);
+        ShaderController.getInstance().getByName("Main").setUniform("material", currentScene.getTerrain().getMesh().getMaterial());
+        Space.getInstance().setModelSpace(currentScene.getTerrain());
+
+        ShaderController.getInstance().getByName("Main").setUniform("selectedInstance", 0f);
+        
+        render.drawVao(currentScene.getTerrain());
+        
         for(GameObject object : currentScene.getObjects())
         {
             if(object.selected)
@@ -101,14 +109,7 @@ public class SceneManager {
             
             render.drawVao(object);
         }
-        
-        ShaderController.getInstance().getByName("Main").setUniform("material", currentScene.getTerrain().getMesh().getMaterial());
-        Space.getInstance().setModelSpace(currentScene.getTerrain());
-        
-        ShaderController.getInstance().getByName("Main").setUniform("selectedInstance", 0f);
-        
-        render.drawVao(currentScene.getTerrain());
-        
+
         ShaderController.getInstance().getByName("Main").unbind();
     }
     
@@ -118,6 +119,10 @@ public class SceneManager {
         
         Space.getInstance().setProjectionSpace(currentScene.getCurrentCamera().FOV, window.getAspect(), 0.001f, 1000f);
         Space.getInstance().setViewSpace(currentScene.getCurrentCamera());
+        Space.getInstance().setModelSpace(currentScene.getTerrain());
+        ShaderController.getInstance().getByName("Normal").setUniform("modelSpace", Space.getInstance().getModelSpace());
+
+        render.drawVao(currentScene.getTerrain());
         
         for(GameObject object : currentScene.getObjects())
         {
@@ -129,11 +134,6 @@ public class SceneManager {
             
             render.drawVao(object);
         }
-        
-        Space.getInstance().setModelSpace(currentScene.getTerrain());
-        ShaderController.getInstance().getByName("Normal").setUniform("modelSpace", Space.getInstance().getModelSpace());
-
-        render.drawVao(currentScene.getTerrain());
         
         ShaderController.getInstance().getByName("Normal").unbind();
     }
