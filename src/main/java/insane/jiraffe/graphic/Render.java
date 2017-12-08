@@ -6,6 +6,7 @@ package insane.jiraffe.graphic;
 
 import insane.jiraffe.basic.GameObject;
 import insane.jiraffe.basic.interfaces.Variable;
+import insane.jiraffe.geometry.CollisionBox;
 import insane.jiraffe.gui.GUIObject;
 import org.joml.Vector3f;
 
@@ -55,6 +56,10 @@ public abstract class Render implements Variable {
     public abstract void initVao(GameObject object);
     
     public abstract void drawVao(GameObject object);
+    
+    public abstract void initVao(CollisionBox box);
+    
+    public abstract void drawVao(CollisionBox box);
     
     public abstract void initVao(GUIObject object);
     

@@ -5,6 +5,7 @@
 package insane.jiraffe.graphic.opengl;
 
 import insane.jiraffe.basic.GameObject;
+import insane.jiraffe.geometry.CollisionBox;
 import insane.jiraffe.graphic.Buffer;
 import insane.jiraffe.graphic.Render;
 import insane.jiraffe.graphic.Texture;
@@ -14,7 +15,6 @@ import java.nio.IntBuffer;
 import static org.lwjgl.opengl.ARBVertexArrayObject.glBindVertexArray;
 import static org.lwjgl.opengl.ARBVertexArrayObject.glGenVertexArrays;
 import static org.lwjgl.opengl.GL11.GL_BLEND;
-import static org.lwjgl.opengl.GL11.GL_DEPTH;
 import static org.lwjgl.opengl.GL11.GL_DEPTH_TEST;
 import static org.lwjgl.opengl.GL11.GL_FLOAT;
 import static org.lwjgl.opengl.GL11.GL_ONE_MINUS_SRC_ALPHA;
@@ -190,6 +190,51 @@ public class RenderGL extends Render {
         glBindVertexArray(0);
         glBindTexture(GL_TEXTURE_2D, 0);
         
+    }
+
+    @Override
+    public void initVao(CollisionBox box) {
+        FloatBuffer vertexes = Buffer.makeBuffer(box.getPositions());
+        IntBuffer indices = Buffer.makeBuffer(box.getIndexes());
+        
+                try {
+
+            object.getMesh().setVao(glGenVertexArrays());
+            glBindVertexArray(object.getMesh().getVao());
+
+            // vertices VBO
+            object.getMesh().setVboVertices(glGenBuffers());
+            glBindBuffer(GL_ARRAY_BUFFER, object.getMesh().getVboVertices());
+            glBufferData(GL_ARRAY_BUFFER, vertexes, GL_STATIC_DRAW);
+            glVertexAttribPointer(0, 3, GL_FLOAT, false, 0, 0);
+
+            // textureCoord VBO
+            object.getMesh().setVboTextureCoord(glGenBuffers());
+            glBindBuffer(GL_ARRAY_BUFFER, object.getMesh().getVboTextureCoord());
+            glBufferData(GL_ARRAY_BUFFER, textCoord, GL_STATIC_DRAW);
+            glVertexAttribPointer(1, 2, GL_FLOAT, false, 0, 0);
+
+            // Index VBO
+            object.getMesh().setVboIndexes(glGenBuffers());
+            glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, box.getIndexVBO());
+            glBufferData(GL_ELEMENT_ARRAY_BUFFER, indices, GL_STATIC_DRAW);
+
+            glBindBuffer(GL_ARRAY_BUFFER, 0);
+            glBindVertexArray(0);
+        }
+        finally {
+            if (vertexes != null) {
+                MemoryUtil.memFree(vertexes);
+            }
+            if (indices != null) {
+                MemoryUtil.memFree(indices);
+            }
+        }
+    }
+
+    @Override
+    public void drawVao(CollisionBox box) {
+        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
     }
 
 }

@@ -9,7 +9,9 @@ import insane.jiraffe.basic.Scene;
 import insane.jiraffe.geometry.Mesh;
 import insane.jiraffe.geometry.Space;
 import insane.jiraffe.geometry.Terrain;
+import insane.jiraffe.geometry.TerrainGenerator;
 import insane.jiraffe.graphic.opengl.OpenGL;
+import insane.jiraffe.physics.components.GravityComponent;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 import static org.lwjgl.glfw.GLFW.GLFW_KEY_S;
@@ -43,6 +45,9 @@ public class Main {
         obj.transform.position = new Vector3f(0f,0f,-6f);
         s.addObject(obj);
         
+//        GravityComponent gravity = new GravityComponent(obj);
+//        obj.addComponent(gravity);
+        
         bank.load("dragon.obj");
         Mesh m2 = (Mesh) bank.getByName("dragon.obj");
         obj = new GameObject();
@@ -55,22 +60,26 @@ public class Main {
         
         s.light.transform.position = new Vector3f(0,60f,10f);
         
-        Terrain terrain = PrimitivesFactory.generateTerrain(100, 100);
-        terrain.transform.position = new Vector3f(-50f,-5f,-50f);
-        s.setTerrain(terrain);
-        
-//        float[] map = TerrainGenerator.DiamondSquare(64);
-//        Terrain terrain = PrimitivesFactory.generateTerrainFromHeightMap(map,64);
-//        terrain.transform.position = new Vector3f(0f,-5f,0f);
+//        Terrain terrain = PrimitivesFactory.generateTerrain(100, 100);
+//        terrain.transform.position = new Vector3f(-50f,-5f,-50f);
 //        s.setTerrain(terrain);
+        
+        float[] map = TerrainGenerator.DiamondSquare(64);
+        Terrain terrain = PrimitivesFactory.generateTerrainFromHeightMap(map,64);
+        terrain.transform.position = new Vector3f(0f,-5f,0f);
+        s.setTerrain(terrain);
         
         engine.sceneManager.setCurrentScene(s);
         
         s.addComponent(new MousePickerComponent(s));
         
-        ObjectCameraControllerComponent component = new ObjectCameraControllerComponent(s.getCurrentCamera());
-        component.object = obj;
-        
+//        ObjectCameraControllerComponent component = new ObjectCameraControllerComponent(s.getCurrentCamera());
+//        component.object = obj;
+//        
+//        s.getCurrentCamera().addComponent(component);
+
+        CameraControllerComponent component = new CameraControllerComponent(s.getCurrentCamera());
+       
         s.getCurrentCamera().addComponent(component);
 
 //        GUIPanel panel = new GUIPanel();

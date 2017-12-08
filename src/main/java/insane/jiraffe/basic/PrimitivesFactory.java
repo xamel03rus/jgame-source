@@ -66,7 +66,6 @@ public class PrimitivesFactory {
     public static Terrain generateTerrain(int width,int height)
     {
         Vector3f[] v = new Vector3f[width * height];
-        //Vector3f[] vn = new Vector3f[width * height * 6];
         Vector3f[] vn = new Vector3f[width * height];
         int[] index = new int[width * height * 6];
         float[] texture = new float[2];

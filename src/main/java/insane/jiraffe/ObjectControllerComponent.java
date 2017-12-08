@@ -11,10 +11,10 @@ import insane.jiraffe.basic.Modular;
 import insane.jiraffe.geometry.Space;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
-import static org.lwjgl.glfw.GLFW.GLFW_KEY_A;
-import static org.lwjgl.glfw.GLFW.GLFW_KEY_D;
-import static org.lwjgl.glfw.GLFW.GLFW_KEY_S;
-import static org.lwjgl.glfw.GLFW.GLFW_KEY_W;
+import static org.lwjgl.glfw.GLFW.GLFW_KEY_DOWN;
+import static org.lwjgl.glfw.GLFW.GLFW_KEY_LEFT;
+import static org.lwjgl.glfw.GLFW.GLFW_KEY_RIGHT;
+import static org.lwjgl.glfw.GLFW.GLFW_KEY_UP;
 
 /**
  *
@@ -44,13 +44,13 @@ public class ObjectControllerComponent extends Component {
         
         GameObject object = (GameObject) doll;
         
-        if(Input.isKeyDown(GLFW_KEY_W))
+        if(Input.isKeyDown(GLFW_KEY_UP))
             object.transform.position.add(forward);
-        if(Input.isKeyDown(GLFW_KEY_S))
+        if(Input.isKeyDown(GLFW_KEY_DOWN))
             object.transform.position.add(backward);
-        if(Input.isKeyDown(GLFW_KEY_A))
+        if(Input.isKeyDown(GLFW_KEY_LEFT))
             object.transform.position.add(left);
-        if(Input.isKeyDown(GLFW_KEY_D))
+        if(Input.isKeyDown(GLFW_KEY_RIGHT))
             object.transform.position.add(right);
     }
     
