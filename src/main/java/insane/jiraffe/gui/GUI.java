@@ -24,6 +24,7 @@ public enum GUI {
     HashMap<String,GUIObject> elements = new HashMap<>();
     
     GUIObject active = null;
+    GUIObject hover = null;
     
     public static GUI getInstance()
     {
@@ -120,7 +121,30 @@ public enum GUI {
         });
     }
     
+    public void hover(float x, float y)
+    {
+        hover = null;
+        
+        elements.entrySet().forEach((entity) -> {
+            hoverOnObject(entity.getValue(),x,y);
+        });
+        
+        if(hover != null)
+            hover.onHover();
+    }
+    
+    public void hoverOnObject(GUIObject object, float x, float y)
+    {
+        if(object.in(x, y))
+            hover = object;
+        
+        object.getChilds().entrySet().forEach((entity) -> {
+            
+            if(object.in(x, y))
+                hover = object;
+            
+            hoverOnObject(entity.getValue(), x, y);
+        });
+    }
+    
 }
-
-
- 

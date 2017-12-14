@@ -4,14 +4,13 @@
  */
 package insane.jiraffe.gui;
 
+import insane.jiraffe.basic.interfaces.Event;
 import insane.jiraffe.basic.interfaces.Simple;
 import insane.jiraffe.geometry.Space;
 import insane.jiraffe.geometry.Transform2D;
 import insane.jiraffe.graphic.Texture;
 import java.util.HashMap;
 import org.joml.Matrix4f;
-import org.joml.Rectanglef;
-import org.joml.Vector2f;
 import org.joml.Vector4f;
 
 /**
@@ -54,6 +53,9 @@ public abstract class GUIObject extends Simple {
      * Texture of object
      */
     Texture texture;
+    
+    public Event onClickEvent;
+    public Event onHoverEvent;
     
     //getters
     public int getVao()
@@ -143,6 +145,11 @@ public abstract class GUIObject extends Simple {
         return (x >= min.x && x <= max.x && y >= min.y && y <= max.y);
     }
     
-    abstract public void onClick();
+    public void onClick() {
+        onClickEvent.bind();
+    }
+    public void onHover() {
+        onHoverEvent.bind();
+    }
     
 }

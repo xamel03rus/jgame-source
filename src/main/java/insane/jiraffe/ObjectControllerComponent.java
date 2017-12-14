@@ -14,6 +14,7 @@ import org.joml.Vector3f;
 import static org.lwjgl.glfw.GLFW.GLFW_KEY_DOWN;
 import static org.lwjgl.glfw.GLFW.GLFW_KEY_LEFT;
 import static org.lwjgl.glfw.GLFW.GLFW_KEY_RIGHT;
+import static org.lwjgl.glfw.GLFW.GLFW_KEY_SPACE;
 import static org.lwjgl.glfw.GLFW.GLFW_KEY_UP;
 
 /**
@@ -22,7 +23,7 @@ import static org.lwjgl.glfw.GLFW.GLFW_KEY_UP;
  */
 public class ObjectControllerComponent extends Component {
 
-    float speed = 0.5f;
+    float speed = 0.05f;
     
     public ObjectControllerComponent(Modular module) {
         super(module);
@@ -32,8 +33,8 @@ public class ObjectControllerComponent extends Component {
     public void update()
     {
         Matrix4f viewSpace = new Matrix4f(Space.getInstance().getViewSpace());
+        Vector3f forward = viewSpace.positiveZ(new Vector3f()).negate();
         Vector3f backward = viewSpace.positiveZ(new Vector3f());
-        Vector3f forward = new Vector3f(backward).negate();
         Vector3f left = new Vector3f(forward.z, forward.y, -forward.x);
         Vector3f right = new Vector3f(left).negate();
         
@@ -44,6 +45,11 @@ public class ObjectControllerComponent extends Component {
         
         GameObject object = (GameObject) doll;
         
+        forward.y = 0;
+        backward.y = 0;
+        left.y = 0;
+        right.y = 0;
+        
         if(Input.isKeyDown(GLFW_KEY_UP))
             object.transform.position.add(forward);
         if(Input.isKeyDown(GLFW_KEY_DOWN))
@@ -52,6 +58,10 @@ public class ObjectControllerComponent extends Component {
             object.transform.position.add(left);
         if(Input.isKeyDown(GLFW_KEY_RIGHT))
             object.transform.position.add(right);
+        if(Input.isKeyDown(GLFW_KEY_SPACE))
+        {
+            object.physics.v = new Vector3f(0,0.02f,0);
+        }
     }
     
 }

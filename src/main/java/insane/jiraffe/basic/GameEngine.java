@@ -44,20 +44,17 @@ public class GameEngine implements Variable {
         
         while ( !graphic.window.isClosed() ) {
             
-            // DEBUG ---------------------------- block
-            
-            // DEBUG ---------------------------- block end
-            
             graphic.firstUpdate();
 
+            sceneManager.update();
             sceneManager.render();
             //sceneManager.renderNormals();
+            //sceneManager.renderCollisionBox();
             
             GUI.getInstance().render();
             GUI.getInstance().update();
             
             graphic.update();
-            
             graphic.lastUpdate();
             
         }
@@ -72,6 +69,7 @@ public class GameEngine implements Variable {
             ShaderController.getInstance().createMain(graphic.createShader());
             //ShaderController.getInstance().createNormal(graphic.createShader());
             ShaderController.getInstance().createGUI(graphic.createShader());
+            //ShaderController.getInstance().createCollision(graphic.createShader());
             
             Resource.getInstance().setGraphic(graphic);
             

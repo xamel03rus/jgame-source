@@ -13,14 +13,19 @@ import org.joml.Vector3f;
  */
 public class Console {
   
-    public static void show(Vector2f v)
+    public static void log(Vector2f v)
     {
         System.out.println(v.x + "/" + v.y);
     }
     
-    public static void show(Vector3f v)
+    public static void log(Vector3f v)
     {
         System.out.println(v.x + "/" + v.y + "/" + v.z);
+    }
+    
+    public static void log(Float f)
+    {
+        System.out.println(f);
     }
     
     public static void log(String str)

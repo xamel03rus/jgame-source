@@ -69,6 +69,20 @@ public enum ShaderController {
         shaders.put("GUI", s);
     }
     
+    public void createCollision(Shader s) throws Exception {
+        
+        s.create();
+        s.createVertexShader(Storage.getInstance().loadResource("/shaders/collideVertex.vs"));
+        s.createFragmentShader(Storage.getInstance().loadResource("/shaders/collideFragment.fs"));
+        s.link();
+        
+        s.createUniform("projectionSpace");
+        s.createUniform("viewSpace");
+        s.createUniform("modelSpace");
+        
+        shaders.put("Collide", s);
+    }
+    
     public Shader getByName(String name)
     {
         return shaders.get(name);

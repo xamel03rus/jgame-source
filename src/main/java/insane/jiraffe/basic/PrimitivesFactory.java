@@ -7,6 +7,8 @@ package insane.jiraffe.basic;
 import insane.jiraffe.graphic.Material;
 import insane.jiraffe.geometry.Mesh;
 import insane.jiraffe.geometry.Terrain;
+import insane.jiraffe.geometry.Terrain.Chunk;
+import java.util.ArrayList;
 import org.joml.Vector3f;
 
 /**
@@ -15,88 +17,44 @@ import org.joml.Vector3f;
  */
 public class PrimitivesFactory {
     
-    public static GameObject createPlane(float width,float deep)
+    public static Terrain createPlane(int chunkCount)
     {
-        Mesh m;
+        Terrain t = new Terrain();
+        Terrain.CHUNKCOUNT = chunkCount;
+        t.create();
         
-        Vector3f[] vs;
-        Vector3f[] vn;
-        int[] indexes;
-        float[] textCoords;
+        int size = Terrain.CHUNKCOUNT * Terrain.CHUNKSIZE;
         
-        vs = new Vector3f[] {
-            new Vector3f(0f,0,0f),
-            new Vector3f(0f + width,0,0f),
-            new Vector3f(0f,0,0f + deep),
-            new Vector3f(0f + width,0,0f + deep),
-        };
-        
-        vn = new Vector3f[] {
-            new Vector3f(0.000000f, 1.000000f, 0.000000f),
-            new Vector3f(0.000000f, 1.000000f, 0.000000f),
-            new Vector3f(0.000000f, 1.000000f, 0.000000f),
-            new Vector3f(0.000000f, 1.000000f, 0.000000f),
-            new Vector3f(0.000000f, 1.000000f, 0.000000f),
-            new Vector3f(0.000000f, 1.000000f, 0.000000f),
-        };
-        
-        indexes = new int[]{
-            2,1,0, 2,3,1
-        };
-        
-        textCoords = new float[] {
-            0.0f, 0.0f,
-            0.0f, 1.0f,
-            1.0f, 1.0f,
-            1.0f, 0.0f,
-        };
-        
-        Material defaultMaterial = new Material();
-        
-        m = new Mesh(vs,vn,indexes,textCoords);
-        m.setMaterial(defaultMaterial);
-        
-        GameObject obj = new GameObject();
-        
-        obj.setMesh(m);
-        
-        return obj;
-    }
-    
-    public static Terrain generateTerrain(int width,int height)
-    {
-        Vector3f[] v = new Vector3f[width * height];
-        Vector3f[] vn = new Vector3f[width * height];
-        int[] index = new int[width * height * 6];
+        Vector3f[] v = new Vector3f[size * size];
+        Vector3f[] vn = new Vector3f[size * size * 2];
+        int[] indexes = new int [size * size * 6];
         float[] texture = new float[2];
         
-        for(int i = 0; i < width; i++)
-            for(int j = 0; j < height; j++)
-            {
-                v[i * width + j] = new Vector3f(j * 5f,0,5f * i);
-                vn[i * width + j] = new Vector3f(0,1f,0);
-            }
+        for(int i = 0; i < size; i++)
+            for(int j = 0; j < size; j++)
+                v[i * size + j] = new Vector3f(j * Terrain.CELLSIZE,0,i * Terrain.CELLSIZE);
         
-        for(int i = 0; i < width - 1; i++)
-            for(int j = 0; j < height - 1; j++)
+        for(int i = 0; i < size * size * 2; i++)
+            vn[i] = new Vector3f(0,1,0);
+        
+        for(int i = 0; i < size - 1; i++)
+            for(int j = 0; j < size - 1; j++)
             {
-                index[i * width * 6 + j * 6] = ((i+1) * width) + j + 1;
-                index[i * width * 6 + j * 6 + 1] = i * width + j + 1;
-                index[i * width * 6 + j * 6 + 2] = i * width + j;
+                indexes[i * size * 6 + j * 6] = ((i+1) * size) + j + 1;
+                indexes[i * size * 6 + j * 6 + 1] = i * size + j + 1;
+                indexes[i * size * 6 + j * 6 + 2] = i * size + j;
                 
-                index[i * width * 6 + j * 6 + 3] = ((i+1) * width) + j + 1;
-                index[i * width * 6 + j * 6 + 4] = i * width + j;
-                index[i * width * 6 + j * 6 + 5] = ((i+1) * width) + j;
+                indexes[i * size * 6 + j * 6 + 3] = ((i+1) * size) + j + 1;
+                indexes[i * size * 6 + j * 6 + 4] = i * size + j;
+                indexes[i * size * 6 + j * 6 + 5] = ((i+1) * size) + j;
             }
         
         texture[0] = 0f;
-        texture[1] = 0f;
+        texture[1] = 1f;
         
-        Mesh m = new Mesh(v,vn,index,texture);
+        Mesh m = new Mesh(v,vn,indexes,texture);
         Material material = new Material();
         m.setMaterial(material);
-        
-        Terrain t = new Terrain();
         t.setMesh(m);
         
         return t;
@@ -113,7 +71,7 @@ public class PrimitivesFactory {
         
         for(int i = 0; i < size; i++)
             for(int j = 0; j < size; j++)
-                v[i * size + j] = new Vector3f(j * step,heightmap[i * size + j],step * i);
+                v[i * size + j] = new Vector3f(j * step,heightmap[i * size + j] * 127,step * i);
         
         Vector3f a;
         Vector3f b;

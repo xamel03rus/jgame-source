@@ -6,7 +6,9 @@ package insane.jiraffe.graphic.opengl;
 
 import insane.jiraffe.basic.GameObject;
 import insane.jiraffe.geometry.CollisionBox;
-import insane.jiraffe.graphic.Buffer;
+import insane.jiraffe.geometry.Terrain;
+import insane.jiraffe.geometry.Terrain.Chunk;
+import insane.jiraffe.helpers.Buffer;
 import insane.jiraffe.graphic.Render;
 import insane.jiraffe.graphic.Texture;
 import insane.jiraffe.gui.GUIObject;
@@ -197,25 +199,19 @@ public class RenderGL extends Render {
         FloatBuffer vertexes = Buffer.makeBuffer(box.getPositions());
         IntBuffer indices = Buffer.makeBuffer(box.getIndexes());
         
-                try {
+        try {
 
-            object.getMesh().setVao(glGenVertexArrays());
-            glBindVertexArray(object.getMesh().getVao());
+            box.setVao(glGenVertexArrays());
+            glBindVertexArray(box.getVao());
 
             // vertices VBO
-            object.getMesh().setVboVertices(glGenBuffers());
-            glBindBuffer(GL_ARRAY_BUFFER, object.getMesh().getVboVertices());
+            box.setVertexVBO(glGenBuffers());
+            glBindBuffer(GL_ARRAY_BUFFER, box.getVertexVBO());
             glBufferData(GL_ARRAY_BUFFER, vertexes, GL_STATIC_DRAW);
             glVertexAttribPointer(0, 3, GL_FLOAT, false, 0, 0);
 
-            // textureCoord VBO
-            object.getMesh().setVboTextureCoord(glGenBuffers());
-            glBindBuffer(GL_ARRAY_BUFFER, object.getMesh().getVboTextureCoord());
-            glBufferData(GL_ARRAY_BUFFER, textCoord, GL_STATIC_DRAW);
-            glVertexAttribPointer(1, 2, GL_FLOAT, false, 0, 0);
-
             // Index VBO
-            object.getMesh().setVboIndexes(glGenBuffers());
+            box.setIndexVBO(glGenBuffers());
             glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, box.getIndexVBO());
             glBufferData(GL_ELEMENT_ARRAY_BUFFER, indices, GL_STATIC_DRAW);
 
@@ -234,7 +230,94 @@ public class RenderGL extends Render {
 
     @Override
     public void drawVao(CollisionBox box) {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+        
+        int count = box.getIndexes().length;
+
+        glBindVertexArray(box.getVao());
+        glEnableVertexAttribArray(0);
+        glDrawElements(GL_TRIANGLES, count, GL_UNSIGNED_INT, 0);
+        glDisableVertexAttribArray(0);
+        glBindVertexArray(0);
+    }
+
+    @Override
+    public void initVao(Terrain terrain) {
+        
+        FloatBuffer vertexes = Buffer.makeBuffer(terrain.getMesh().getVertices());
+        FloatBuffer normals = Buffer.makeBuffer(terrain.getMesh().getNormals());
+        IntBuffer indices = Buffer.makeBuffer(terrain.getMesh().getIndexes());
+        FloatBuffer textCoord = Buffer.makeBuffer(terrain.getMesh().getTextureCoord());
+
+        try {
+
+            terrain.getMesh().setVao(glGenVertexArrays());
+            glBindVertexArray(terrain.getMesh().getVao());
+
+            // vertices VBO
+            terrain.getMesh().setVboVertices(glGenBuffers());
+            glBindBuffer(GL_ARRAY_BUFFER, terrain.getMesh().getVboVertices());
+            glBufferData(GL_ARRAY_BUFFER, vertexes, GL_STATIC_DRAW);
+            glVertexAttribPointer(0, 3, GL_FLOAT, false, 0, 0);
+
+            // textureCoord VBO
+            terrain.getMesh().setVboTextureCoord(glGenBuffers());
+            glBindBuffer(GL_ARRAY_BUFFER, terrain.getMesh().getVboTextureCoord());
+            glBufferData(GL_ARRAY_BUFFER, textCoord, GL_STATIC_DRAW);
+            glVertexAttribPointer(1, 2, GL_FLOAT, false, 0, 0);
+
+            // normals VBO
+            terrain.getMesh().setVboNormals(glGenBuffers());
+            glBindBuffer(GL_ARRAY_BUFFER, terrain.getMesh().getVboNormals());
+            glBufferData(GL_ARRAY_BUFFER, normals, GL_STATIC_DRAW);
+            glVertexAttribPointer(2, 3, GL_FLOAT, false, 0, 0);
+
+            // Index VBO
+            terrain.getMesh().setVboIndexes(glGenBuffers());
+            glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, terrain.getMesh().getVboIndexes());
+            glBufferData(GL_ELEMENT_ARRAY_BUFFER, indices, GL_STATIC_DRAW);
+
+            glBindBuffer(GL_ARRAY_BUFFER, 0);
+            glBindVertexArray(0);
+        }
+        finally {
+            if (vertexes != null) {
+                MemoryUtil.memFree(vertexes);
+            }
+            if (normals != null) {
+                MemoryUtil.memFree(normals);
+            }
+            if (textCoord != null) {
+                MemoryUtil.memFree(textCoord);
+            }
+            if (indices != null) {
+                MemoryUtil.memFree(indices);
+            }
+        }
+
+    }
+
+    @Override
+    public void drawVao(Terrain terrain) {
+
+        Texture texture = terrain.getMesh().getMaterial().getTexture();
+        if (texture != null) {
+            glActiveTexture(GL_TEXTURE0);
+            glBindTexture(GL_TEXTURE_2D, texture.getID());
+        }
+
+        int count = terrain.getMesh().getIndexes().length;
+
+        glBindVertexArray(terrain.getMesh().getVao());
+        glEnableVertexAttribArray(0);
+        glEnableVertexAttribArray(1);
+        glEnableVertexAttribArray(2);
+        glDrawElements(GL_TRIANGLES, count, GL_UNSIGNED_INT, 0);
+        glDisableVertexAttribArray(0);
+        glDisableVertexAttribArray(1);
+        glDisableVertexAttribArray(2);
+        glBindVertexArray(0);
+        glBindTexture(GL_TEXTURE_2D, 0);
+
     }
 
 }

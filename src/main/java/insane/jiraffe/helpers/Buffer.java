@@ -2,7 +2,7 @@
  * Made by Insane
  * JiraffeEngine FreeSoftware
  */
-package insane.jiraffe.graphic;
+package insane.jiraffe.helpers;
 
 import java.nio.FloatBuffer;
 import java.nio.IntBuffer;

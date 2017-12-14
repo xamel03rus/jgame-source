@@ -7,16 +7,7 @@ package insane.jiraffe;
 import insane.jiraffe.basic.Component;
 import insane.jiraffe.basic.Input;
 import insane.jiraffe.basic.Modular;
-import insane.jiraffe.basic.GameObject;
-import insane.jiraffe.basic.Scene;
-import insane.jiraffe.geometry.RayCast;
-import insane.jiraffe.geometry.Space;
-import insane.jiraffe.graphic.Window;
 import insane.jiraffe.gui.GUI;
-import insane.jiraffe.helpers.Console;
-import org.joml.Matrix4f;
-import org.joml.Vector3f;
-import org.joml.Vector4f;
 import static org.lwjgl.glfw.GLFW.GLFW_MOUSE_BUTTON_1;
 import static org.lwjgl.glfw.GLFW.GLFW_MOUSE_BUTTON_2;
 

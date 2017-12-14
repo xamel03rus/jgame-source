@@ -4,18 +4,20 @@ import insane.jiraffe.basic.GameEngine;
 import insane.jiraffe.basic.MeshBank;
 import insane.jiraffe.basic.PrimitivesFactory;
 import insane.jiraffe.basic.GameObject;
-import insane.jiraffe.basic.Input;
+import insane.jiraffe.basic.Resource;
 import insane.jiraffe.basic.Scene;
 import insane.jiraffe.geometry.Mesh;
-import insane.jiraffe.geometry.Space;
 import insane.jiraffe.geometry.Terrain;
-import insane.jiraffe.geometry.TerrainGenerator;
+import insane.jiraffe.geometry.world.TerrainGenerator;
+import insane.jiraffe.graphic.Texture;
 import insane.jiraffe.graphic.opengl.OpenGL;
+import insane.jiraffe.gui.GUI;
+import insane.jiraffe.gui.GUIButton;
+import insane.jiraffe.gui.GUIPanel;
+import insane.jiraffe.helpers.Console;
 import insane.jiraffe.physics.components.GravityComponent;
-import org.joml.Matrix4f;
+import org.joml.Vector2f;
 import org.joml.Vector3f;
-import static org.lwjgl.glfw.GLFW.GLFW_KEY_S;
-import static org.lwjgl.glfw.GLFW.GLFW_KEY_W;
 
 /**
  *
@@ -42,32 +44,37 @@ public class Main {
         Mesh m = (Mesh) bank.getByName("cube.obj");
         obj = new GameObject();
         obj.setMesh(m);
-        obj.transform.position = new Vector3f(0f,0f,-6f);
+        obj.transform.position = new Vector3f(0f,6f,-6f);
         s.addObject(obj);
+ 
+//        Terrain terrain = PrimitivesFactory.createPlane(1);
+//        terrain.transform.position = new Vector3f(-50f,-1f,-50f);
+//        s.setTerrain(terrain);
+    
+        TerrainGenerator generator = new TerrainGenerator();
         
-//        GravityComponent gravity = new GravityComponent(obj);
-//        obj.addComponent(gravity);
-        
-        bank.load("dragon.obj");
-        Mesh m2 = (Mesh) bank.getByName("dragon.obj");
-        obj = new GameObject();
-        obj.setMesh(m2);
-        obj.transform.position = new Vector3f(0,0,-5f);
+        generator.createMap(512);
+        generator.saveHeigtmap();
+        Terrain terrain = PrimitivesFactory.generateTerrainFromHeightMap(generator.getHeightMap(),64);
+        terrain.transform.position = new Vector3f(0f,-5f,0f);
+        s.setTerrain(terrain);
+           
+//        bank.load("dragon.obj");
+//        Mesh m2 = (Mesh) bank.getByName("dragon.obj");
+//        obj = new GameObject();
+//        obj.setMesh(m2);
+//        obj.transform.position = new Vector3f(0,0,-5f);
         
         ObjectControllerComponent componen = new ObjectControllerComponent(obj);
         obj.addComponent(componen);
         s.addObject(obj);
         
+        GravityComponent gravity = new GravityComponent(obj);
+        gravity.setTerrain(terrain);
+        obj.addComponent(gravity);
+        
+        
         s.light.transform.position = new Vector3f(0,60f,10f);
-        
-//        Terrain terrain = PrimitivesFactory.generateTerrain(100, 100);
-//        terrain.transform.position = new Vector3f(-50f,-5f,-50f);
-//        s.setTerrain(terrain);
-        
-        float[] map = TerrainGenerator.DiamondSquare(64);
-        Terrain terrain = PrimitivesFactory.generateTerrainFromHeightMap(map,64);
-        terrain.transform.position = new Vector3f(0f,-5f,0f);
-        s.setTerrain(terrain);
         
         engine.sceneManager.setCurrentScene(s);
         
@@ -80,6 +87,7 @@ public class Main {
 
         CameraControllerComponent component = new CameraControllerComponent(s.getCurrentCamera());
        
+        s.getCurrentCamera().transform.position.y = 600f;
         s.getCurrentCamera().addComponent(component);
 
 //        GUIPanel panel = new GUIPanel();
@@ -87,6 +95,22 @@ public class Main {
 //        panel.transform.scale = new Vector2f(0.25f,1f);
 //        panel.setTexture((Texture) Resource.getInstance().getTextureBank().getByName("gui_panel.png"));
 //
+//        GUIButton button = new GUIButton();
+//        button.transform.position = new Vector2f(0.25f,0.25f);
+//        button.transform.scale = new Vector2f(0.1f,0.1f);
+//        button.setTexture((Texture) Resource.getInstance().getTextureBank().getByName("gui_button.png"));
+//        button.onClickEvent = () -> {
+//            System.out.println("you click me");
+//        };
+//        button.onHoverEvent = () -> {
+//            
+//            System.out.println("you hover me");
+//            button.setTexture((Texture) Resource.getInstance().getTextureBank().getByName("gui_button_hover.png"));
+//            
+//        };
+//        
+//        panel.attach(button);
+//        
 //        GUI.getInstance().attach(panel);
         
         engine.update();
