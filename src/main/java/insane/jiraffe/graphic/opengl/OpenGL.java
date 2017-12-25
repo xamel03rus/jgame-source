@@ -4,9 +4,9 @@
  */
 package insane.jiraffe.graphic.opengl;
 
-import insane.jiraffe.graphic.GraphicLibrary;
+import insane.jiraffe.graphic.GLibrary;
 import insane.jiraffe.graphic.Shader;
-import insane.jiraffe.graphic.Texture;
+import insane.jiraffe.graphic.texture.Texture;
 import java.util.HashMap;
 import static org.lwjgl.glfw.GLFW.glfwInit;
 import static org.lwjgl.glfw.GLFW.glfwSetCursorEnterCallback;
@@ -41,7 +41,7 @@ import static org.lwjgl.opengl.GL11.glPolygonMode;
  *
  * @author Insane <insane-russia-03@gmail.com>
  */
-public class OpenGL extends GraphicLibrary{
+public class OpenGL extends GLibrary{
     
     public int vSync = 1;
     

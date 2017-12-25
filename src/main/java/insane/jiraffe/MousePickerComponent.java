@@ -25,10 +25,7 @@ public class MousePickerComponent extends Component {
     @Override
     public void update()
     {
-        if(Input.isMouseButtonDown(GLFW_MOUSE_BUTTON_1))
-        {
-            GUI.getInstance().click(Input.getCursorPosition()[0], Input.getCursorPosition()[1]);
-        }
+        
 //        if(Input.isMouseButtonDown(GLFW_MOUSE_BUTTON_1))
 //        {
 //            RayCast raycast = new RayCast();

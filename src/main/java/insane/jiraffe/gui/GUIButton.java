@@ -5,12 +5,18 @@
  */
 package insane.jiraffe.gui;
 
+import insane.jiraffe.gui.font.GUIText;
+
 /**
  *
  * @author Insane <insane-russia-03@gmail.com>
  */
 public class GUIButton extends GUIObject {
 
-
+    public GUIButton(String name) throws Exception
+    {
+        GUIText text = new GUIText(name);
+        this.attach(text);
+    }
     
 }

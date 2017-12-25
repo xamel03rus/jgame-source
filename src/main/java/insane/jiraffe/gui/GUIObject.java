@@ -8,7 +8,7 @@ import insane.jiraffe.basic.interfaces.Event;
 import insane.jiraffe.basic.interfaces.Simple;
 import insane.jiraffe.geometry.Space;
 import insane.jiraffe.geometry.Transform2D;
-import insane.jiraffe.graphic.Texture;
+import insane.jiraffe.graphic.texture.Texture;
 import java.util.HashMap;
 import org.joml.Matrix4f;
 import org.joml.Vector4f;
@@ -35,9 +35,19 @@ public abstract class GUIObject extends Simple {
     private int vertex;
     
     /**
+     * int VBO texture
+     */
+    private int textureVBO;
+    
+    /**
      * float[] positions of element
      */
     float[] positions = new float[]{-1,1, -1,-1, 1,1, 1,-1,};
+    
+    /**
+     * float[] textureCoords of element
+     */
+    float[] textureCoords = new float[] {0,0, 0,1, 1,0, 1,1};
     
     /**
      * child GUI elements
@@ -56,6 +66,11 @@ public abstract class GUIObject extends Simple {
     
     public Event onClickEvent;
     public Event onHoverEvent;
+    public Event onHoverOutEvent;
+    
+    public boolean isHover = false;
+    public boolean isHoverOut = false;
+    public boolean isClick = false;
     
     //getters
     public int getVao()
@@ -66,9 +81,17 @@ public abstract class GUIObject extends Simple {
     {
         return vertex;
     }
+    public int getVboTextureCoords()
+    {
+        return textureVBO;
+    }
     public float[] getPositions()
     {
         return positions;
+    }
+    public float[] getTextureCoords()
+    {
+        return textureCoords;
     }
     public Texture getTexture()
     {
@@ -88,9 +111,17 @@ public abstract class GUIObject extends Simple {
     {
         vertex = id;
     }
+    public void setVboTextureCoords(int id)
+    {
+        textureVBO = id;
+    }
     public void setPositions(float[] pos)
     {
         positions = pos;
+    }
+    public void setTextureCoords(float[] coords)
+    {
+        textureCoords = coords;
     }
     public void setTexture(Texture t)
     {
@@ -146,10 +177,26 @@ public abstract class GUIObject extends Simple {
     }
     
     public void onClick() {
-        onClickEvent.bind();
+        
+        if(!isClick && onClickEvent != null)
+        {
+            isClick = true;
+            onClickEvent.bind();
+        }
     }
     public void onHover() {
-        onHoverEvent.bind();
+        if(!isHover && onHoverEvent != null)
+        {
+            isHover = true;
+            onHoverEvent.bind();
+        }
+    }
+    public void onHoverOut() {
+        if(!isHover && onHoverOutEvent != null)
+        {
+            isHoverOut = true;
+            onHoverOutEvent.bind();
+        }
     }
     
 }

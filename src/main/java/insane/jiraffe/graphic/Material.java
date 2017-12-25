@@ -4,6 +4,7 @@
  */
 package insane.jiraffe.graphic;
 
+import insane.jiraffe.graphic.texture.Texture;
 import org.joml.Vector4f;
 
 /**

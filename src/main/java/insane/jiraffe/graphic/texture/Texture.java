@@ -2,7 +2,7 @@
  * Made by Insane
  * JiraffeEngine FreeSoftware
  */
-package insane.jiraffe.graphic;
+package insane.jiraffe.graphic.texture;
 
 import insane.jiraffe.basic.interfaces.Simple;
 import insane.jiraffe.basic.interfaces.Variable;

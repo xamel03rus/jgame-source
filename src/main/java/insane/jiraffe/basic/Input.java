@@ -18,6 +18,8 @@ public final class Input {
     public static boolean[] keys = new boolean[65536];
     public static boolean[] mouseButtons = new boolean[10];
     
+    
+    
     public static boolean isKeyDown(int keycode) {
         return keys[keycode];
     }

@@ -4,13 +4,14 @@
  */
 package insane.jiraffe.graphic;
 
+import insane.jiraffe.graphic.texture.Texture;
 import insane.jiraffe.basic.interfaces.Variable;
 
 /**
  *
  * @author Insane <insane-russia-03@gmail.com>
  */
-public abstract class GraphicLibrary implements Variable {
+public abstract class GLibrary implements Variable {
     
     /**
      * Window manager class

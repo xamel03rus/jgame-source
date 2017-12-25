@@ -4,7 +4,7 @@
  */
 package insane.jiraffe.graphic.opengl;
 
-import insane.jiraffe.graphic.Texture;
+import insane.jiraffe.graphic.texture.Texture;
 import java.nio.ByteBuffer;
 import static org.lwjgl.opengl.ARBFramebufferObject.glGenerateMipmap;
 import static org.lwjgl.opengl.GL11.GL_RGBA;

@@ -2,11 +2,12 @@
  * Made by Insane
  * JiraffeEngine FreeSoftware
  */
-package insane.jiraffe.basic;
+package insane.jiraffe.basic.banks;
 
 import de.matthiasmann.twl.utils.PNGDecoder;
-import insane.jiraffe.graphic.GraphicLibrary;
-import insane.jiraffe.graphic.Texture;
+import insane.jiraffe.basic.controllers.GraphicController;
+import insane.jiraffe.graphic.texture.Texture;
+import insane.jiraffe.gui.font.GUIFont;
 import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.util.logging.Level;
@@ -18,8 +19,6 @@ import java.util.logging.Logger;
  */
 public class TextureBank extends Bank {
 
-    GraphicLibrary gl;
-    
     public TextureBank()
     {
         super("/textures/");
@@ -36,7 +35,7 @@ public class TextureBank extends Bank {
             decoder.decode(buffer, decoder.getWidth()*4, PNGDecoder.Format.RGBA);
             buffer.flip();
             
-            Texture texture = gl.createTexture();
+            Texture texture = GraphicController.getInstance().getGL().createTexture();
             texture.load(buffer, decoder.getWidth(), decoder.getHeight());
             
             elements.put(name, texture);
@@ -45,11 +44,6 @@ public class TextureBank extends Bank {
             Logger.getLogger(TextureBank.class.getName()).log(Level.SEVERE, null, ex);
         }
         
-    }
-    
-    public void setGraphicLibrary(GraphicLibrary g)
-    {
-        gl = g;
     }
     
 }

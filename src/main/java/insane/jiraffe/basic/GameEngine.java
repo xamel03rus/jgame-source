@@ -5,8 +5,8 @@
 package insane.jiraffe.basic;
 
 import insane.jiraffe.basic.interfaces.Variable;
-import insane.jiraffe.graphic.GraphicLibrary;
-import insane.jiraffe.graphic.ShaderController;
+import insane.jiraffe.graphic.GLibrary;
+import insane.jiraffe.basic.controllers.ShaderController;
 import insane.jiraffe.gui.GUI;
 
 /**
@@ -18,7 +18,7 @@ public class GameEngine implements Variable {
     /**
      * Current graphic library
      */
-    GraphicLibrary graphic;
+    GLibrary graphic;
     
     /**
      * SceneManager class for manage scenes
@@ -29,7 +29,7 @@ public class GameEngine implements Variable {
      * Constructor with GraphicLibrary depencies
      * @param g 
      */
-    public GameEngine(GraphicLibrary g)
+    public GameEngine(GLibrary g)
     {
         graphic = g;
         
@@ -70,8 +70,6 @@ public class GameEngine implements Variable {
             //ShaderController.getInstance().createNormal(graphic.createShader());
             ShaderController.getInstance().createGUI(graphic.createShader());
             //ShaderController.getInstance().createCollision(graphic.createShader());
-            
-            Resource.getInstance().setGraphic(graphic);
             
         } catch(Exception ex) {
             System.out.println("Cant initialize shaders");

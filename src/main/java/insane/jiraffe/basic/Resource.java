@@ -4,7 +4,9 @@
  */
 package insane.jiraffe.basic;
 
-import insane.jiraffe.graphic.GraphicLibrary;
+import insane.jiraffe.basic.banks.FontBank;
+import insane.jiraffe.basic.banks.MeshBank;
+import insane.jiraffe.basic.banks.TextureBank;
 
 /**
  *
@@ -25,9 +27,10 @@ public enum Resource {
     TextureBank textureBank = new TextureBank();
     
     /**
-     * GraphicLibrary object
+     * 
+     * Bank of Font object
      */
-    GraphicLibrary gl;
+    FontBank fontBank = new FontBank();
     
     public static Resource getInstance()
     {
@@ -44,9 +47,9 @@ public enum Resource {
         return textureBank;
     }
     
-    public void setGraphic(GraphicLibrary gl)
+    public FontBank getFontBank()
     {
-        textureBank.setGraphicLibrary(gl);
+        return fontBank;
     }
     
 }

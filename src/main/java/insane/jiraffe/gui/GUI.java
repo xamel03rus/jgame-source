@@ -4,12 +4,12 @@
  */
 package insane.jiraffe.gui;
 
+import insane.jiraffe.basic.Input;
 import insane.jiraffe.geometry.Space;
 import insane.jiraffe.graphic.Render;
-import insane.jiraffe.graphic.ShaderController;
-import insane.jiraffe.helpers.Console;
+import insane.jiraffe.basic.controllers.ShaderController;
+import java.awt.Font;
 import java.util.HashMap;
-import java.util.Map;
 
 /**
  *
@@ -25,6 +25,8 @@ public enum GUI {
     
     GUIObject active = null;
     GUIObject hover = null;
+    
+    Font font;
     
     public static GUI getInstance()
     {
@@ -91,7 +93,12 @@ public enum GUI {
     
     public void update()
     {
-        
+        if(Input.isMouseButtonDown(0))
+            click(Input.getCursorPosition()[0], Input.getCursorPosition()[1]);
+        else if(active != null)
+            active.isClick = false;
+            
+        hover(Input.getCursorPosition()[0], Input.getCursorPosition()[1]);
     }
     
     public void click(float x, float y)
@@ -123,6 +130,12 @@ public enum GUI {
     
     public void hover(float x, float y)
     {
+        if(hover != null && !hover.in(x, y))
+        {
+            hover.isHover = false;
+            hover.onHoverOut();
+        }
+            
         hover = null;
         
         elements.entrySet().forEach((entity) -> {

@@ -10,7 +10,7 @@ import insane.jiraffe.geometry.Terrain;
 import insane.jiraffe.geometry.Terrain.Chunk;
 import insane.jiraffe.helpers.Buffer;
 import insane.jiraffe.graphic.Render;
-import insane.jiraffe.graphic.Texture;
+import insane.jiraffe.graphic.texture.Texture;
 import insane.jiraffe.gui.GUIObject;
 import java.nio.FloatBuffer;
 import java.nio.IntBuffer;
@@ -155,7 +155,8 @@ public class RenderGL extends Render {
     public void initVao(GUIObject object) {
         
         FloatBuffer vertexes = Buffer.makeBuffer(object.getPositions());
-            
+        FloatBuffer textureCoords = Buffer.makeBuffer(object.getTextureCoords());
+        
         try {
 
             object.setVao(glGenVertexArrays());
@@ -167,12 +168,22 @@ public class RenderGL extends Render {
             glBufferData(GL_ARRAY_BUFFER, vertexes, GL_STATIC_DRAW);
             glVertexAttribPointer(0, 2, GL_FLOAT, false, 0, 0);
 
+            // textureCoord VBO
+            object.setVboTextureCoords(glGenBuffers());
+            glBindBuffer(GL_ARRAY_BUFFER, object.getVboTextureCoords());
+            glBufferData(GL_ARRAY_BUFFER, textureCoords, GL_STATIC_DRAW);
+            glVertexAttribPointer(1, 2, GL_FLOAT, false, 0, 0);
+            
             glBindBuffer(GL_ARRAY_BUFFER, 0);
             glBindVertexArray(0);
         }
         finally {
             if (vertexes != null) {
                 MemoryUtil.memFree(vertexes);
+            }
+            if (textureCoords != null)
+            {
+                MemoryUtil.memFree(textureCoords);
             }
         }
     }
@@ -187,8 +198,10 @@ public class RenderGL extends Render {
 
         glBindVertexArray(object.getVao());
         glEnableVertexAttribArray(0);
+        glEnableVertexAttribArray(1);
         glDrawArrays(GL_TRIANGLE_STRIP,0,4);
         glDisableVertexAttribArray(0);
+        glEnableVertexAttribArray(1);
         glBindVertexArray(0);
         glBindTexture(GL_TEXTURE_2D, 0);
         

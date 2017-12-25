@@ -7,7 +7,7 @@ package insane.jiraffe.basic;
 import insane.jiraffe.geometry.Space;
 import insane.jiraffe.geometry.Terrain.Chunk;
 import insane.jiraffe.graphic.Render;
-import insane.jiraffe.graphic.ShaderController;
+import insane.jiraffe.basic.controllers.ShaderController;
 import insane.jiraffe.graphic.Window;
 import java.util.ArrayList;
 
@@ -152,12 +152,18 @@ public class SceneManager {
     {
         ShaderController.getInstance().getByName("Normal").bind();
         
+        Space.getInstance().setModelSpace(currentScene.terrain);
+        
+        ShaderController.getInstance().getByName("Normal").setUniform("viewSpace", Space.getInstance().getViewSpace());
+        ShaderController.getInstance().getByName("Normal").setUniform("projectionSpace", Space.getInstance().getProjectionSpace());
+        ShaderController.getInstance().getByName("Normal").setUniform("modelSpace", Space.getInstance().getModelSpace());
+        
+        render.drawVao(currentScene.terrain);
+        
         for(GameObject object : currentScene.getObjects())
         {
             Space.getInstance().setModelSpace(object);
             
-            ShaderController.getInstance().getByName("Normal").setUniform("viewSpace", Space.getInstance().getViewSpace());
-            ShaderController.getInstance().getByName("Normal").setUniform("projectionSpace", Space.getInstance().getProjectionSpace());
             ShaderController.getInstance().getByName("Normal").setUniform("modelSpace", Space.getInstance().getModelSpace());
             
             render.drawVao(object);

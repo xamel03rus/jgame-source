@@ -2,9 +2,10 @@
  * Made by Insane
  * JiraffeEngine FreeSoftware
  */
-package insane.jiraffe.graphic;
+package insane.jiraffe.basic.controllers;
 
 import insane.jiraffe.basic.Storage;
+import insane.jiraffe.graphic.Shader;
 import java.util.HashMap;
 
 /**

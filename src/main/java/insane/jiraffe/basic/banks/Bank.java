@@ -2,7 +2,7 @@
  * Made by Insane
  * JiraffeEngine FreeSoftware
  */
-package insane.jiraffe.basic;
+package insane.jiraffe.basic.banks;
 
 import insane.jiraffe.basic.interfaces.Simple;
 import java.util.HashMap;

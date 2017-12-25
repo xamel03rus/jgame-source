@@ -2,8 +2,9 @@
  * Made by Insane
  * JiraffeEngine FreeSoftware
  */
-package insane.jiraffe.basic;
+package insane.jiraffe.basic.banks;
 
+import insane.jiraffe.basic.banks.Bank;
 import insane.jiraffe.graphic.Material;
 import insane.jiraffe.geometry.Mesh;
 import java.io.BufferedReader;

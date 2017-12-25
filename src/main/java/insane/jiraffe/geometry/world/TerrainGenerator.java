@@ -21,10 +21,10 @@ public final class TerrainGenerator {
     int size;
     float[] heightmap;
     
-    public void createMap(int s)
+    public void createMap(int s,float smooth)
     {
         size = s;
-        heightmap = DiamondSquare.generate(size, 1f);
+        heightmap = DiamondSquare.generate(size, smooth);
     }
     
     public float[] getHeightMap()

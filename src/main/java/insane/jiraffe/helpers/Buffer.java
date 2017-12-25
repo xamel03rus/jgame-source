@@ -4,6 +4,7 @@
  */
 package insane.jiraffe.helpers;
 
+import java.nio.ByteBuffer;
 import java.nio.FloatBuffer;
 import java.nio.IntBuffer;
 import org.joml.Vector3f;
@@ -47,6 +48,13 @@ public class Buffer {
         buffer.put(v);
         buffer.flip();
         
+        return buffer;
+    }
+    
+    public static ByteBuffer makeBuffer(byte[] data)
+    {
+        ByteBuffer buffer = ByteBuffer.wrap(data);
+
         return buffer;
     }
     

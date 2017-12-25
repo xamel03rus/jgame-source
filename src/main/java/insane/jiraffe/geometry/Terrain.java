@@ -18,7 +18,7 @@ public class Terrain extends GameObject {
     
     public static int CHUNKCOUNT = 1;
     public static int CHUNKSIZE = 256;
-    public static float CELLSIZE = 2f;
+    public static float CELLSIZE = 20f;
     public static int SHOWAROUND = 2;
     
     ArrayList<Chunk> chunks = new ArrayList<>();
@@ -42,6 +42,7 @@ public class Terrain extends GameObject {
     
     public float calcHeight(Vector3f p)
     {
+        
 //            float x = (abs(p.x) - abs(position.x)) / CELLSIZE;
 //            float z = (abs(p.z) - abs(position.z)) / CELLSIZE;
 //            

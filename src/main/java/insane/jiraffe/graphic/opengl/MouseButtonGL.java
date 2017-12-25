@@ -6,6 +6,7 @@ package insane.jiraffe.graphic.opengl;
 
 import insane.jiraffe.basic.Input;
 import static org.lwjgl.glfw.GLFW.GLFW_PRESS;
+import static org.lwjgl.glfw.GLFW.GLFW_RELEASE;
 import org.lwjgl.glfw.GLFWMouseButtonCallback;
 
 /**
