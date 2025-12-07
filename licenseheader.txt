@@ -1,6 +1,6 @@
 /*
  *
- * Made by Insane
+ * Made by Greg
  * JiraffeEngine Software
  * 
  */
